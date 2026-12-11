@@ -105,6 +105,7 @@ export default class KeySignature implements IKeySignature {
         'in': [1, 4, 2, 1, 4],
         'minyo': [3, 2, 2, 3, 2],
         'fibonacci': [1, 1, 2, 3, 5],
+        'alt pentatonic': [2, 3, 2, 2, 3],
     };
 
     /** These maqam mode names imply a specific key. */

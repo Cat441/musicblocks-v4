@@ -644,4 +644,16 @@ describe('Key Signature', () => {
             expect(ks.noteInScale(note)).toBe(false);
         }
     });
+
+    test('alt pentatonic exists and spans a full octave', () => {
+        const steps = KeySignature.MUSICAL_MODES['alt pentatonic'];
+        expect(steps).toEqual([2, 3, 2, 2, 3]);
+        expect(steps.reduce((sum, step) => sum + step, 0)).toBe(12);
+
+        const ks = new KeySignature('alt pentatonic', 'c');
+        expect(ks.numberOfSemitones).toBe(12);
+        for (const note of ['c', 'd', 'f', 'g', 'a']) {
+            expect(ks.noteInScale(note)).toBe(true);
+        }
+    });
 });
